@@ -1,5 +1,3 @@
-import { REACT_APP_AGORA_APP_CERTIFICATE } from '../env';
-import { RtmRole, RtmTokenBuilder } from 'agora-access-token';
 import { FormEvent, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import { fetchRoomCredential, resolveTokenDomain } from './api';
@@ -40,8 +38,6 @@ type LaunchMeetingHomePageDeps = {
   fetchCredential?: typeof fetchRoomCredential;
   buildLaunchConfig?: typeof buildMeetingLaunchConfig;
   writeConfig?: typeof writeLaunchConfig;
-  buildRtmToken?: typeof RtmTokenBuilder.buildToken;
-  certificate?: string;
 };
 
 const hasErrors = (errors: MeetingFieldErrors) =>
@@ -90,8 +86,6 @@ export const launchMeetingHomePage = ({
     fetchCredential = fetchRoomCredential,
     buildLaunchConfig = buildMeetingLaunchConfig,
     writeConfig = writeLaunchConfig,
-    buildRtmToken = RtmTokenBuilder.buildToken,
-    certificate = REACT_APP_AGORA_APP_CERTIFICATE,
   } = deps || {};
 
   const { roleType, roomUuid, userUuid } = buildCredentialPayload(form);
@@ -104,16 +98,6 @@ export const launchMeetingHomePage = ({
   })
     .then((credential) => {
       const launchConfig = buildLaunchConfig({ form, credential });
-
-      if (certificate) {
-        launchConfig.rtmToken = buildRtmToken(
-          launchConfig.appId,
-          certificate,
-          launchConfig.userUuid,
-          RtmRole.Rtm_User,
-          0,
-        );
-      }
 
       writeConfig(launchConfig);
       history.push('/launch');

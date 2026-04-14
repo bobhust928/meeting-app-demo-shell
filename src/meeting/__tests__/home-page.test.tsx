@@ -1,6 +1,5 @@
 import { FormEvent } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { RtmTokenBuilder } from 'agora-access-token';
 import { fetchRoomCredential } from '../api';
 import { meetingCopy } from '../copy';
 import { createMeetingOptions, validateMeetingForm } from '../form-state';
@@ -21,7 +20,6 @@ import {
 jest.mock('../../env', () => ({
   REACT_APP_AGORA_APP_ID: 'env-app-id',
   REACT_APP_AGORA_APP_SDK_DOMAIN: 'https://sdk.example.com',
-  REACT_APP_AGORA_APP_CERTIFICATE: 'app-certificate',
 }));
 jest.mock('../api', () => ({
   fetchRoomCredential: jest.fn(),
@@ -39,13 +37,6 @@ jest.mock('../storage', () => ({
   makeInitialFormState: jest.fn(),
   writeLaunchConfig: jest.fn(),
 }));
-jest.mock('agora-access-token', () => ({
-  RtmRole: { Rtm_User: 'rtm-user' },
-  RtmTokenBuilder: {
-    buildToken: jest.fn(),
-  },
-}));
-
 const mockedFetchRoomCredential = fetchRoomCredential as jest.MockedFunction<
   typeof fetchRoomCredential
 >;
@@ -60,9 +51,6 @@ const mockedBuildMeetingLaunchConfig =
 const mockedWriteLaunchConfig = writeLaunchConfig as jest.MockedFunction<
   typeof writeLaunchConfig
 >;
-const mockedBuildToken =
-  RtmTokenBuilder.buildToken as jest.MockedFunction<typeof RtmTokenBuilder.buildToken>;
-
 const baseForm: MeetingPageFormState = {
   roomName: '晨会演示房间',
   userName: '张三',
@@ -105,7 +93,6 @@ describe('meeting home page', () => {
     });
     mockedValidateMeetingForm.mockReturnValue({});
     mockedBuildMeetingLaunchConfig.mockReturnValue(baseLaunchConfig);
-    mockedBuildToken.mockReturnValue('generated-rtm-token');
   });
 
   it('renders the Chinese homepage view without a language selector and keeps the submit button wired to the form', () => {
@@ -186,7 +173,7 @@ describe('meeting home page', () => {
     });
   });
 
-  it('fetches credentials, builds launch config, preserves certificate token generation, and routes to launch', () => {
+  it('fetches credentials, builds launch config, preserves service token, and routes to launch', () => {
     mockedFetchRoomCredential.mockResolvedValue({
       appId: 'credential-app-id',
       token: 'credential-token',
@@ -213,17 +200,7 @@ describe('meeting home page', () => {
           token: 'credential-token',
         },
       });
-      expect(mockedBuildToken).toHaveBeenCalledWith(
-        baseLaunchConfig.appId,
-        'app-certificate',
-        baseLaunchConfig.userUuid,
-        'rtm-user',
-        0,
-      );
-      expect(mockedWriteLaunchConfig).toHaveBeenCalledWith({
-        ...baseLaunchConfig,
-        rtmToken: 'generated-rtm-token',
-      });
+      expect(mockedWriteLaunchConfig).toHaveBeenCalledWith(baseLaunchConfig);
       expect(pushMock).toHaveBeenCalledWith('/launch');
     });
   });

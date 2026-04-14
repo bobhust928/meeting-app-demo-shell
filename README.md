@@ -18,6 +18,12 @@ yarn install
 yarn dev
 ```
 
+## Electron 运行
+
+```bash
+yarn dev:electron
+```
+
 ## 互通说明
 
 该仓库默认兼容现有 `App ID` 和 token server。

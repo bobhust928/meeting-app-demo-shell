@@ -1,9 +1,9 @@
 {
-  "name": "meeting-app-demo-shell",
+  "name": "meeting-shell",
   "version": "0.1.0",
   "private": true,
-  "description": "Minimal customer-facing meeting app demo shell based on FCR Scene UI",
-  "author": "bobhust@hotmail.com",
+  "description": "Minimal standalone meeting shell for customer delivery",
+  "author": "Meeting Shell Team",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "cross-env NODE_ENV=development NODE_OPTIONS=\"--openssl-legacy-provider --max_old_space_size=6144\" webpack serve --config ./webpack.dev.js",

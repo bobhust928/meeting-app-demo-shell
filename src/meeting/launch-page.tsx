@@ -2,6 +2,7 @@ import { RefObject, useEffect, useRef, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useFcrUIScene } from '../sdk/useSceneSdk';
 import { useSceneWidgets } from '../sdk/useSceneWidgets';
+import { meetingCopy } from './copy';
 import { readLaunchConfig } from './storage';
 import { MeetingLaunchConfig, MeetingLaunchPhase } from './types';
 
@@ -153,7 +154,7 @@ export const MeetingLaunchPageView = ({
             className={`meeting-launch-status${
               status.tone === 'danger' ? ' meeting-launch-status--danger' : ''
             }`}>
-            <span className="meeting-badge">MEETING APP</span>
+            <span className="meeting-badge">{meetingCopy.badge}</span>
             <h2>{status.title}</h2>
             <p>{status.body}</p>
             {phase === 'launch-failed' && errorMessage ? (

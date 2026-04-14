@@ -33,12 +33,12 @@ const createMainWindow = function () {
     // show: true,
     webPreferences: {
       autoplayPolicy: 'no-user-gesture-required',
-      nodeIntegration: true,
-      contextIsolation: false,
+      nodeIntegration: false,
+      contextIsolation: true,
       // preload: runtime.preloadPath,
-      webSecurity: false,
+      webSecurity: true,
       webviewTag: true,
-      enableRemoteModule: true,
+      enableRemoteModule: false,
       nativeWindowOpen: true,
       backgroundThrottling: false,
     },
@@ -78,8 +78,8 @@ const createMainWindow = function () {
 
   const appLogPath = app.getPath('logs');
 
-  const logPath = path.join(appLogPath, `log`, `agora_sdk.log`);
-  const dstPath = path.join(appLogPath, `log`, `agora_sdk.log.zip`);
+  const logPath = path.join(appLogPath, `log`, `meeting_shell.log`);
+  const dstPath = path.join(appLogPath, `log`, `meeting_shell.log.zip`);
 
   // Emitted when the window is closed.
   _mainWindow.on('closed', function () {
@@ -180,18 +180,6 @@ const createMainWindow = function () {
           label: 'export log',
           click: async () => {
             _mainWindow.webContents.send('export-log', [logPath, dstPath]);
-          },
-        },
-      ],
-    },
-    {
-      label: 'About Agora',
-      submenu: [
-        {
-          label: 'more info',
-          click: async () => {
-            const { shell } = require('electron');
-            await shell.openExternal('https://www.agora.io');
           },
         },
       ],

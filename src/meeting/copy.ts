@@ -1,17 +1,17 @@
 export const DEMO_LANGUAGE = 'zh' as const;
 
 export const meetingCopy = {
-  badge: 'MEETING APP',
-  heroTitle: '让会议演示第一屏像产品，而不是样板页',
+  badge: 'MEETING SHELL',
+  heroTitle: '让会议入口从第一屏就进入交付状态',
   heroBody:
-    '基于 FCR Scene UI 的会议演示入口，保留稳定进房主链路，并把首页体验打磨到适合当天展示的产品状态。',
+    '这是一个独立的最小会议壳，保留稳定进房主链路，并将首页体验整理为适合客户交付的产品入口。',
   heroPoints: [
-    '进房主链路清晰稳定，可重复演示',
-    '首页展示产品感，启动过程展示确定性',
-    '当前壳层后续可迁回正式主链路',
+    '进房主链路清晰稳定，可直接复用',
+    '首页信息收敛，启动过程反馈明确',
+    '可兼容现有 App ID 与 token 服务配置',
   ],
   configTitle: '进入会议',
-  configBody: '填写必要信息后即可进入会议。所有演示界面默认使用中文。',
+  configBody: '填写必要信息后即可进入会议。当前界面默认使用中文。',
   roomName: '房间名称',
   userName: '用户昵称',
   roleType: '参会角色',
@@ -30,7 +30,7 @@ export const meetingCopy = {
   environmentTitle: '准备状态',
   environmentSdk: 'SDK 服务',
   environmentToken: 'Token 服务',
-  footer: '本页为今天的会议演示入口，优先保证展示效果和稳定进房。',
+  footer: '本页为独立会议入口，优先保证交付可用性与稳定进房。',
   optionLabels: {
     roles: ['主持人', '参会人', '协作者'] as const,
     regions: ['中国', '北美', '欧洲', '亚太'] as const,

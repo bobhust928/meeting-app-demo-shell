@@ -40,7 +40,7 @@ export const fetchRoomCredential = async ({
   const domain = resolveTokenDomain(region);
 
   if (!domain) {
-    throw new Error('Missing REACT_APP_AGORA_APP_TOKEN_DOMAIN in open-flexible-classroom-desktop/.env');
+    throw new Error('Missing REACT_APP_AGORA_APP_TOKEN_DOMAIN in meeting-app-demo-shell/.env');
   }
 
   const { data } = await axios.get<{

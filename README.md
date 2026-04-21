@@ -11,6 +11,8 @@
 - 可选 `REACT_APP_AGORA_APP_SDK_DOMAIN`
 - 可选 `REACT_APP_AGORA_APP_CERTIFICATE`
 
+仓库已附带一个可直接联调的 `.env.example` 样例，其中 token server / SDK domain 默认指向当前已验证可用的测试环境；如果你有自己的环境，直接替换成对应域名即可。
+
 ## 本地运行
 
 ```bash
